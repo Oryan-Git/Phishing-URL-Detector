@@ -35,8 +35,8 @@ def train():
             total_loss += loss.item()
             logits = outputs.logits #For each URL there will be a score for each class
             predictions = torch.argmax(logits, dim=1)
-            all_predictions.extend(precision.cpu().numpy()) #The .CPU takes the data from the GPU to put into the list
-            all_labels.extend(batch["labels"].cpu().numpy())
+            all_predictions.extend(predictions.cpu().numpy()) #The .CPU takes the data from the GPU to put into the list
+            all_labels.extend(labels.cpu().numpy())
             correct += (predictions== labels).sum().item()
             total_samples += labels.size(0)
             
@@ -50,4 +50,7 @@ def train():
     torch.save(model.state_dict(),"phishing_url_model")
     print("Training complete")
 
+if __name__ == "__main__":
+    print("starting the training process")
+    train()
    
