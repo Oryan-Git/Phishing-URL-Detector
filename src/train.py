@@ -4,6 +4,7 @@ from torch.optim import AdamW
 import torch.nn as nn
 from src.dataset import create_data_loader, load_and_process_data
 from src.model import get_model
+from tqdm import tqdm
 
 def train():
     df = load_and_process_data()
@@ -22,7 +23,7 @@ def train():
         total_samples=0
         all_predictions = []
         all_labels = []
-        for batch in train_loader:
+        for batch in tqdm(train_loader, desc=f"Epoch {epoch+1}/{EPOCHS}"):
             input_ids = batch["input_ids"].to(device)
             attention_mask = batch["attention_mask"].to(device)
             labels = batch["labels"].to(device)
